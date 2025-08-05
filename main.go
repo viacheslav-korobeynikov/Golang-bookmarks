@@ -13,23 +13,23 @@ import "fmt"
 При 4 - Закрывает приложение
 */
 
+type bookmarkMap = map[string]string
+
 func main() {
 	fmt.Println("__Приложение для хранения закладок__")
-	bookmarks := make(map[string]string)
+	bookmarks := make(bookmarkMap)
+Menu:
 	for {
 		userChoice := showMenu()
-		if userChoice == 1 {
-			for key, value := range bookmarks {
-				fmt.Println(key, value)
-			}
-		} else if userChoice == 2 {
-			siteName, url := addBookmark()
-			bookmarks[siteName] = url
-		} else if userChoice == 3 {
+		switch userChoice {
+		case 1:
+			showBookmark(bookmarks)
+		case 2:
+			addBookmark(bookmarks)
+		case 3:
 			deleteBookmark(bookmarks)
-			fmt.Println(bookmarks)
-		} else if userChoice == 4 {
-			break
+		case 4:
+			break Menu
 		}
 	}
 }
@@ -46,20 +46,30 @@ func showMenu() int {
 	return userChoice
 }
 
-func addBookmark() (string, string) {
+func addBookmark(bookmarks bookmarkMap) bookmarkMap {
 	var key string
 	var value string
 	fmt.Println("Введите название сайта")
 	fmt.Scan(&key)
 	fmt.Println("Введите ссылку сайта")
 	fmt.Scan(&value)
-	return key, value
+	bookmarks[key] = value
+	return bookmarks
 }
 
-func deleteBookmark(m map[string]string) map[string]string {
+func deleteBookmark(m bookmarkMap) bookmarkMap {
 	var key string
 	fmt.Println("Введите название сайта")
 	fmt.Scan(&key)
 	delete(m, key)
 	return m
+}
+
+func showBookmark(bookmarks bookmarkMap) {
+	if len(bookmarks) == 0 {
+		fmt.Println("Список закладок пуст")
+	}
+	for key, value := range bookmarks {
+		fmt.Println(key, ":", value)
+	}
 }
