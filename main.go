@@ -46,7 +46,7 @@ func showMenu() int {
 	return userChoice
 }
 
-func addBookmark(bookmarks bookmarkMap) bookmarkMap {
+func addBookmark(bookmarks bookmarkMap) {
 	var key string
 	var value string
 	fmt.Println("Введите название сайта")
@@ -54,15 +54,13 @@ func addBookmark(bookmarks bookmarkMap) bookmarkMap {
 	fmt.Println("Введите ссылку сайта")
 	fmt.Scan(&value)
 	bookmarks[key] = value
-	return bookmarks
 }
 
-func deleteBookmark(m bookmarkMap) bookmarkMap {
+func deleteBookmark(m bookmarkMap) {
 	var key string
 	fmt.Println("Введите название сайта")
 	fmt.Scan(&key)
 	delete(m, key)
-	return m
 }
 
 func showBookmark(bookmarks bookmarkMap) {
